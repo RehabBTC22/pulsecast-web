@@ -5,11 +5,11 @@ import { CaCapsule } from "./CaCapsule";
 
 export function Footer() {
   return (
-    <footer className="mt-10 border-t border-white/[0.07] bg-black/30 backdrop-blur-xl">
+    <footer className="relative mt-10 border-t border-white/[0.05] bg-ink/40 shadow-[0_-1px_0_rgba(0,242,254,0.06)] backdrop-blur-[24px]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-3">
-            <LogoMark className="h-10 w-10" />
+            <LogoMark className="h-11 w-11" rounded="rounded-full" />
             <div>
               <div className="font-extrabold text-white">{siteConfig.name}</div>
               <div className="font-mono text-xs text-white/40">

@@ -35,7 +35,7 @@ export function ProBadge() {
 }
 
 export const primaryBtn =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet via-deep to-cyan px-5 py-3 text-sm font-bold text-white shadow-[0_0_30px_-8px_rgba(124,58,237,0.9)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50";
+  "btn-plasma inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60";
 
 export const ghostBtn =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 transition hover:border-cyan/40 hover:bg-cyan/5 disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-white/[0.06] border-t-white/[0.12] bg-ink/50 px-4 py-3 text-sm font-semibold text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition hover:border-cyan/35 hover:bg-cyan/[0.05] hover:shadow-[0_0_24px_-8px_rgba(0,242,254,0.5)] disabled:cursor-not-allowed disabled:opacity-40";

@@ -27,7 +27,7 @@ const PROFILES: {
     pitch: 0.9,
     pro: false,
     prefer: /(guy|david|daniel|uk english male|alex|george|ryan|male)/i,
-    color: ["#7C3AED", "#06B6D4"],
+    color: ["#00F2FE", "#7C3AED"],
   },
   {
     id: "calm",
@@ -37,7 +37,7 @@ const PROFILES: {
     pitch: 1.05,
     pro: false,
     prefer: /(aria|samantha|zira|jenny|google us english|female|karen|moira)/i,
-    color: ["#06B6D4", "#1D4ED8"],
+    color: ["#22D3EE", "#4F46E5"],
   },
   {
     id: "cyber",
@@ -131,26 +131,72 @@ export function VoiceTab() {
       energy.current *= 0.9;
       t += playing ? 0.09 : 0.02;
 
-      const bars = Math.max(32, Math.floor(w / 7));
+      const bars = Math.max(28, Math.floor(w / 9));
       const bw = w / bars;
-      const g = ctx.createLinearGradient(0, 0, w, 0);
-      g.addColorStop(0, current.color[0]);
-      g.addColorStop(1, current.color[1]);
-      ctx.fillStyle = g;
+      const mid = h / 2;
+      const amps: number[] = [];
       for (let i = 0; i < bars; i++) {
-        const x = i / bars;
+        const x = i / (bars - 1);
         const env = Math.sin(Math.PI * x) ** 0.6;
         const n =
           Math.abs(Math.sin(i * 0.45 + t * 2.1) * 0.55 + Math.sin(i * 0.13 - t * 1.3) * 0.35 + Math.sin(i * 1.7 + t * 3.7) * 0.2);
-        const amp = Math.max(0.03, Math.min(1, target * env * (0.4 + n)));
-        const bh = amp * h * 0.9;
-        const y = (h - bh) / 2;
-        ctx.globalAlpha = playing ? 0.95 : 0.4;
+        amps.push(Math.max(0.03, Math.min(1, target * env * (0.4 + n))));
+      }
+
+      // 1) Liquid-glass envelope: smooth mirrored fluid shape behind the bars.
+      const fill = ctx.createLinearGradient(0, 0, w, 0);
+      fill.addColorStop(0, current.color[0]);
+      fill.addColorStop(0.5, "#4F46E5");
+      fill.addColorStop(1, current.color[1]);
+      // Smooth curve through bar tops (quadratic through midpoints), mirrored.
+      const pts = (sign: 1 | -1) => amps.map((a, i) => [(i + 0.5) * bw, mid - sign * a * h * 0.46] as const);
+      const curve = (sign: 1 | -1) => {
+        const p = pts(sign);
+        ctx.moveTo(0, mid);
+        for (let i = 0; i < p.length - 1; i++) {
+          ctx.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+        }
+        ctx.lineTo(w, mid);
+      };
+      ctx.save();
+      ctx.beginPath();
+      curve(1);
+      ctx.closePath();
+      curve(-1);
+      ctx.closePath();
+      ctx.globalAlpha = playing ? 0.22 : 0.1;
+      ctx.fillStyle = fill;
+      ctx.shadowColor = current.color[0];
+      ctx.shadowBlur = 30;
+      ctx.fill();
+      ctx.restore();
+
+      // 2) Rounded glass capsules with neon glow.
+      const barG = ctx.createLinearGradient(0, mid - h / 2, 0, mid + h / 2);
+      barG.addColorStop(0, "#E0FDFF");
+      barG.addColorStop(0.3, current.color[0]);
+      barG.addColorStop(0.7, "#4F46E5");
+      barG.addColorStop(1, current.color[1]);
+      ctx.save();
+      ctx.shadowColor = current.color[0];
+      ctx.shadowBlur = playing ? 14 : 4;
+      ctx.globalAlpha = playing ? 0.95 : 0.4;
+      ctx.fillStyle = barG;
+      for (let i = 0; i < bars; i++) {
+        const bh = Math.max(bw * 0.5, amps[i] * h * 0.86);
         ctx.beginPath();
-        ctx.roundRect(i * bw + bw * 0.2, y, bw * 0.6, bh, bw * 0.3);
+        ctx.roundRect(i * bw + bw * 0.27, mid - bh / 2, bw * 0.46, bh, bw * 0.23);
         ctx.fill();
       }
-      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // 3) Specular highlight line across the "glass".
+      const spec = ctx.createLinearGradient(0, 0, w, 0);
+      spec.addColorStop(0, "rgba(255,255,255,0)");
+      spec.addColorStop(0.5, "rgba(255,255,255,0.18)");
+      spec.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = spec;
+      ctx.fillRect(0, mid - 0.5, w, 1);
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
@@ -279,10 +325,10 @@ ${ssml}
                   onClick={() => selectProfile(p.id)}
                   disabled={locked}
                   title={locked ? `Hold ${siteConfig.gates.pro.toLocaleString("en-US")}+ ${siteConfig.ticker} to unlock` : undefined}
-                  className={`rounded-xl border px-3 py-2.5 text-left transition disabled:cursor-not-allowed ${
+                  className={`rounded-2xl border px-3 py-2.5 text-left transition disabled:cursor-not-allowed ${
                     profile === p.id
-                      ? "border-cyan/60 bg-cyan/10 shadow-[0_0_20px_-6px_rgba(6,182,212,0.7)]"
-                      : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                      ? "chip-active"
+                      : "border-white/[0.06] bg-ink/40 hover:border-white/20"
                   } ${locked ? "opacity-60" : ""}`}
                 >
                   <div className="flex items-center gap-1.5 text-sm font-bold text-white">
@@ -308,10 +354,12 @@ ${ssml}
       </div>
 
       <div className="min-w-0 space-y-4">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/40 p-5">
+        <div className="glass relative overflow-hidden rounded-[28px] p-5 sm:p-6">
+          <div aria-hidden className="pointer-events-none absolute -z-10 -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(0,242,254,0.18),transparent_70%)] blur-2xl" />
+          <div aria-hidden className="pointer-events-none absolute -z-10 -bottom-20 -left-10 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.2),transparent_70%)] blur-2xl" />
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet to-cyan">
+              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-cyan via-indigo to-violet shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_20px_-4px_rgba(0,242,254,0.6)]">
                 <Mic2 className="h-5 w-5 text-white" />
               </div>
               <div>
@@ -331,11 +379,13 @@ ${ssml}
             </span>
           </div>
 
-          <canvas ref={canvasRef} className="mt-6 h-36 w-full sm:h-44" />
+          <div className="relative mt-6 overflow-hidden rounded-[22px] border border-white/[0.05] border-t-white/[0.1] bg-ink/50 px-2 shadow-[inset_0_2px_14px_rgba(0,0,0,0.45)]">
+            <canvas ref={canvasRef} className="block h-36 w-full sm:h-44" />
+          </div>
 
-          <div className="mt-4 h-1 overflow-hidden rounded-full bg-white/10">
+          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/[0.06] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-violet to-cyan transition-[width] duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-cyan via-indigo to-violet transition-[width] duration-300"
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>

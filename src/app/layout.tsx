@@ -7,7 +7,13 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
+/** Absolute base for OG/Twitter image URLs (Vercel sets VERCEL_PROJECT_PRODUCTION_URL automatically). */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${siteConfig.name} — ${siteConfig.ticker} | Token-Gated AI Media Studio`,
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -16,16 +22,18 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} (${siteConfig.ticker})`,
     description: siteConfig.description,
     type: "website",
+    images: [{ url: "/token-image.png", width: 512, height: 512, alt: siteConfig.name }],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
+    images: ["/token-image.png"],
     title: `${siteConfig.name} (${siteConfig.ticker})`,
     description: siteConfig.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05050A",
+  themeColor: "#030307",
   width: "device-width",
   initialScale: 1,
 };

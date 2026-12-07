@@ -6,10 +6,10 @@ import { WalletButton } from "./WalletButton";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/60 backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b border-white/[0.05] bg-obsidian/55 shadow-[0_1px_0_rgba(0,242,254,0.06),0_10px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-[24px]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <a href="#top" className="flex min-w-0 items-center gap-2.5">
-          <LogoMark />
+          <LogoMark className="h-9 w-9" rounded="rounded-full" priority />
           <span className="hidden text-[15px] font-extrabold tracking-tight text-white min-[420px]:inline">
             {siteConfig.shortName}
             <span className="text-gradient"> AI</span>
@@ -32,7 +32,7 @@ export function Header() {
           <WalletButton />
         </div>
       </div>
-      <div className="flex justify-center border-t border-white/[0.05] px-4 py-2 lg:hidden">
+      <div className="flex justify-center border-t border-white/[0.04] px-3 py-2 lg:hidden">
         <CaCapsule className="max-w-full" />
       </div>
     </header>

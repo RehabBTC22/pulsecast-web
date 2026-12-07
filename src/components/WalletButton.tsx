@@ -38,7 +38,7 @@ export function WalletButton() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="relative inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-violet via-deep to-cyan px-3.5 text-sm font-semibold text-white shadow-[0_0_30px_-6px_rgba(124,58,237,0.8)] transition hover:brightness-110 sm:px-4"
+        className="btn-plasma inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold sm:px-4"
       >
         {w.connecting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wallet className="h-4 w-4" />}
         {w.address ? (
@@ -61,7 +61,7 @@ export function WalletButton() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="glass absolute right-0 z-50 mt-2 w-72 rounded-2xl bg-[#0b0b16]/90 p-3"
+            className="glass absolute right-0 z-50 mt-2 w-72 rounded-2xl bg-ink/90 p-3"
           >
             {w.address ? (
               <div className="space-y-3">
@@ -111,7 +111,7 @@ export function WalletButton() {
                       await w.connect(name);
                       setOpen(false);
                     }}
-                    className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm font-medium text-white transition hover:border-violet/50 hover:bg-violet/10"
+                    className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm font-medium text-white transition hover:border-cyan/40 hover:bg-cyan/[0.06]"
                   >
                     <span className="flex items-center gap-2.5">
                       <span

@@ -18,7 +18,7 @@ export function Socials({ dex = false, className = "" }: { dex?: boolean; classN
           rel="noopener noreferrer"
           aria-label={label}
           title={label}
-          className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white/70 transition hover:border-violet/50 hover:bg-violet/10 hover:text-white"
+          className="grid h-9 w-9 place-items-center rounded-xl border border-white/[0.06] border-t-white/[0.12] bg-ink/40 text-white/70 backdrop-blur-xl transition hover:border-cyan/40 hover:bg-cyan/[0.06] hover:text-white hover:shadow-[0_0_18px_-6px_rgba(0,242,254,0.6)]"
         >
           <Icon />
         </a>

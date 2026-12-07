@@ -55,20 +55,20 @@ export function Tiers() {
         {TIERS.map(({ name, Icon, req, features, featured }) => (
           <div
             key={name}
-            className={`glass glass-hover relative flex flex-col rounded-3xl p-6 sm:p-7 ${
+            className={`glass glass-hover relative flex flex-col rounded-[28px] p-6 sm:p-7 ${
               featured
-                ? "border-violet/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_0_0_1px_rgba(124,58,237,0.35),0_0_60px_-10px_rgba(124,58,237,0.7)] md:-translate-y-3"
+                ? "border-cyan/30 border-t-cyan/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),inset_0_0_60px_-20px_rgba(0,242,254,0.25),0_0_0_1px_rgba(124,58,237,0.3),0_0_60px_-10px_rgba(0,242,254,0.35),0_0_80px_-20px_rgba(124,58,237,0.7)] md:-translate-y-3"
                 : ""
             }`}
           >
             {featured && (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-violet to-cyan px-3 py-1 text-[10px] font-bold tracking-widest text-white">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan via-indigo to-violet px-3 py-1 text-[10px] font-bold tracking-widest text-white">
                 MOST POPULAR
               </div>
             )}
             <div
               className={`grid h-11 w-11 place-items-center rounded-2xl ${
-                featured ? "bg-gradient-to-br from-violet to-cyan" : "border border-white/10 bg-white/[0.05]"
+                featured ? "bg-gradient-to-br from-cyan via-indigo to-violet shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_24px_-6px_rgba(0,242,254,0.6)]" : "border border-white/[0.06] border-t-white/[0.12] bg-ink/50"
               }`}
             >
               <Icon className="h-5 w-5 text-white" />
@@ -78,7 +78,7 @@ export function Tiers() {
             <ul className="mt-6 space-y-3 text-sm text-white/75">
               {features.map((f) => (
                 <li key={f} className="flex items-start gap-2.5">
-                  <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? "text-violet-300" : "text-emerald-400"}`} />
+                  <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? "text-cyan" : "text-emerald-400"}`} />
                   {f}
                 </li>
               ))}

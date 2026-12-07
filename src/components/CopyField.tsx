@@ -28,7 +28,7 @@ export function CopyField({
     <button
       type="button"
       onClick={onCopy}
-      className={`group inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/10 bg-black/30 px-3.5 py-2 text-left transition hover:border-cyan/50 hover:bg-cyan/5 ${className}`}
+      className={`group inline-flex min-h-[40px] max-w-full items-center gap-2.5 rounded-full border border-white/[0.07] border-t-white/[0.14] bg-ink/50 px-3.5 py-2 text-left backdrop-blur-xl transition hover:border-cyan/40 hover:bg-cyan/[0.05] ${className}`}
       aria-label={`Copy ${label ?? "address"}`}
     >
       {label && (

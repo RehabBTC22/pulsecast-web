@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { siteConfig, isCaLive } from "@/config/site";
 import { SectionHeading } from "./Section";
+import { LogoMark } from "./Logo";
 
 const n = (v: number) => v.toLocaleString("en-US");
 
@@ -33,13 +34,16 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="mx-auto max-w-3xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mb-6 flex justify-center">
+        <LogoMark className="h-14 w-14 animate-orb" rounded="rounded-full" sizes="56px" />
+      </div>
       <SectionHeading eyebrow="FAQ" title="Straight answers" />
       <div className="space-y-3">
         {FAQS.map((f, i) => (
-          <div key={f.q} className="glass overflow-hidden rounded-2xl">
+          <div key={f.q} className={`glass overflow-hidden rounded-[22px] transition-shadow duration-300 ${open === i ? "shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_40px_-14px_rgba(0,242,254,0.35)]" : ""}`}>
             <button
               onClick={() => setOpen(open === i ? null : i)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-bold text-white"
+              className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-bold text-white"
               aria-expanded={open === i}
             >
               {f.q}

@@ -3,8 +3,8 @@
 export type CardTheme = "obsidian" | "aurora" | "gold" | "neon";
 
 export const CARD_THEMES: { id: CardTheme; label: string; premium: boolean; swatch: string[] }[] = [
-  { id: "obsidian", label: "Obsidian Violet", premium: false, swatch: ["#7C3AED", "#1D4ED8"] },
-  { id: "aurora", label: "Cyan Aurora", premium: false, swatch: ["#06B6D4", "#1D4ED8"] },
+  { id: "obsidian", label: "Obsidian Violet", premium: false, swatch: ["#7C3AED", "#4F46E5"] },
+  { id: "aurora", label: "Cyan Aurora", premium: false, swatch: ["#00F2FE", "#4F46E5"] },
   { id: "gold", label: "Syndicate Gold", premium: true, swatch: ["#F5C451", "#B45309"] },
   { id: "neon", label: "Neon Pulse", premium: true, swatch: ["#22D3EE", "#E879F9"] },
 ];
@@ -19,11 +19,13 @@ export type CardData = {
   theme: CardTheme;
   watermark: boolean;
   logo?: HTMLImageElement | null;
+  /** Brand orb drawn next to the footer credit. */
+  brandMark?: HTMLImageElement | null;
 };
 
 const PALETTE: Record<CardTheme, { a: string; b: string; c: string; accent: string; text: string }> = {
-  obsidian: { a: "#7C3AED", b: "#1D4ED8", c: "#06B6D4", accent: "#A78BFA", text: "#F5F3FF" },
-  aurora: { a: "#06B6D4", b: "#1D4ED8", c: "#7C3AED", accent: "#67E8F9", text: "#ECFEFF" },
+  obsidian: { a: "#7C3AED", b: "#4F46E5", c: "#00F2FE", accent: "#A78BFA", text: "#F5F3FF" },
+  aurora: { a: "#00F2FE", b: "#4F46E5", c: "#7C3AED", accent: "#67E8F9", text: "#ECFEFF" },
   gold: { a: "#F5C451", b: "#B45309", c: "#7C3AED", accent: "#FCD34D", text: "#FFFBEB" },
   neon: { a: "#E879F9", b: "#22D3EE", c: "#7C3AED", accent: "#22D3EE", text: "#FDF4FF" },
 };
@@ -115,7 +117,7 @@ export function drawCard(canvas: HTMLCanvasElement, d: CardData, fonts: { sans: 
   const mono = fonts.mono;
 
   // Background
-  ctx.fillStyle = "#05050A";
+  ctx.fillStyle = "#030307";
   ctx.fillRect(0, 0, W, H);
   blob(ctx, W * 0.12, H * 0.1, 760 * u, p.a, 0.55);
   blob(ctx, W * 0.92, H * 0.95, 820 * u, p.b, 0.55);
@@ -281,6 +283,23 @@ export function drawCard(canvas: HTMLCanvasElement, d: CardData, fonts: { sans: 
   ctx.fillText(new Date().toISOString().slice(0, 10), L, py + ph - 56 * u);
   ctx.textAlign = "right";
   ctx.fillText("Generated with PULSECAST AI", R, py + ph - 56 * u);
+  if (d.brandMark) {
+    const credit = ctx.measureText("Generated with PULSECAST AI").width;
+    const s = 44 * u;
+    const cx = R - credit - 18 * u - s / 2;
+    const cy = py + ph - 56 * u - 8 * u;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,242,254,0.6)";
+    ctx.shadowBlur = 18 * u;
+    ctx.beginPath();
+    ctx.arc(cx, cy, s / 2, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.fillStyle = "#030307";
+    ctx.fill();
+    ctx.clip();
+    ctx.drawImage(d.brandMark, cx - s / 2, cy - s / 2, s, s);
+    ctx.restore();
+  }
   ctx.textAlign = "left";
 
   // Watermark (free tier)

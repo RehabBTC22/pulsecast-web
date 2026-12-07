@@ -6,6 +6,7 @@ import { buyUrl, siteConfig } from "@/config/site";
 import { useUsage } from "@/lib/usage";
 import { useWallet } from "@/lib/wallet";
 import { PumpIcon } from "./BrandIcons";
+import { LogoMark } from "./Logo";
 
 const k = (n: number) => (n >= 1e6 ? `${n / 1e6}M` : n >= 1e3 ? `${n / 1e3}K` : String(n));
 
@@ -39,7 +40,11 @@ export function Hero() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto max-w-4xl text-center"
       >
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/70 backdrop-blur-xl">
+        <div className="relative mx-auto mb-8 h-24 w-24 sm:h-28 sm:w-28">
+          <div aria-hidden className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(0,242,254,0.35),rgba(124,58,237,0.25)_45%,transparent_70%)] blur-2xl" />
+          <LogoMark className="h-full w-full animate-orb" rounded="rounded-full" priority sizes="112px" />
+        </div>
+        <div className="glass mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white/70">
           <Sparkles className="h-3.5 w-3.5 text-cyan" />
           Token-gated AI media & alpha micro-studio on {siteConfig.network}
         </div>
@@ -56,18 +61,18 @@ export function Hero() {
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <a
             href="#studio"
-            className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet via-deep to-cyan px-7 py-4 text-base font-bold text-white shadow-[0_0_50px_-10px_rgba(124,58,237,0.9)] transition hover:brightness-110"
+            className="group glass glass-hover inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-7 py-4 text-base font-bold text-white"
           >
             Open Live Studio
-            <ArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" />
+            <ArrowDown className="h-4 w-4 text-cyan transition group-hover:translate-y-0.5" />
           </a>
           <a
             href={buyUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass glass-hover inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-4 text-base font-bold text-white"
+            className="btn-plasma inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-7 py-4 text-base font-bold"
           >
-            <PumpIcon className="h-5 w-5 text-emerald-300" />
+            <PumpIcon className="h-5 w-5" />
             Buy {siteConfig.ticker} on Pump.fun
           </a>
         </div>
@@ -80,7 +85,7 @@ export function Hero() {
         className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
       >
         {stats.map(({ Icon, label, value, sub, live }) => (
-          <div key={label} className="glass glass-hover rounded-2xl p-4 sm:p-5">
+          <div key={label} className="glass glass-hover rounded-[24px] p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <Icon className="h-4 w-4 text-cyan" />
               {live && (

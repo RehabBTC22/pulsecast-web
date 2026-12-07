@@ -100,10 +100,10 @@ export function ThreadTab() {
               <button
                 key={t.id}
                 onClick={() => setTone(t.id)}
-                className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                className={`rounded-2xl border px-3 py-2.5 text-left transition ${
                   tone === t.id
-                    ? "border-cyan/60 bg-cyan/10 shadow-[0_0_20px_-6px_rgba(6,182,212,0.7)]"
-                    : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                    ? "chip-active"
+                    : "border-white/[0.06] bg-ink/40 hover:border-white/20"
                 }`}
               >
                 <div className="text-sm font-bold text-white">{t.label}</div>
@@ -134,14 +134,14 @@ export function ThreadTab() {
         </div>
 
         {posts.length === 0 ? (
-          <div className="grid min-h-[340px] place-items-center rounded-2xl border border-dashed border-white/10 bg-black/20 p-8 text-center text-sm text-white/40">
+          <div className="glass grid min-h-[340px] place-items-center rounded-[28px] border-dashed p-8 text-center text-sm text-white/40">
             <div>
-              <Sparkles className="mx-auto mb-3 h-6 w-6 text-violet-300" />
+              <LogoMark className="mx-auto mb-4 h-14 w-14 animate-orb" rounded="rounded-full" />
               Hit <b className="text-white/70">Generate thread</b> — the sample notes are pre-filled.
             </div>
           </div>
         ) : (
-          <div className="max-h-[560px] space-y-0 overflow-y-auto rounded-2xl border border-white/10 bg-black/40 pr-1">
+          <div className="glass max-h-[560px] space-y-0 overflow-y-auto rounded-[28px] pr-1">
             <AnimatePresence initial={false}>
               {posts.map((p, i) => (
                 <motion.article
@@ -152,8 +152,10 @@ export function ThreadTab() {
                   className="relative flex gap-3 border-b border-white/[0.06] p-4 last:border-b-0"
                 >
                   <div className="flex flex-col items-center">
-                    <LogoMark className="h-10 w-10 shrink-0" />
-                    {i < posts.length - 1 && <div className="mt-1 w-0.5 flex-1 bg-white/10" />}
+                    <LogoMark className="h-10 w-10" rounded="rounded-full" glow={false} />
+                    {i < posts.length - 1 && (
+                      <div className="mt-1 w-0.5 flex-1 rounded-full bg-gradient-to-b from-cyan/40 via-indigo/30 to-violet/20" />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 text-sm">
@@ -172,16 +174,23 @@ export function ThreadTab() {
                     </div>
                     <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed text-white/90">{p}</p>
                     {i === 0 && (
-                      <div className="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-violet/40 via-deep/30 to-cyan/30 p-5">
+                      <div className="relative mt-3 isolate overflow-hidden rounded-[22px] border border-white/[0.07] border-t-white/[0.14] bg-ink/60 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                        <div aria-hidden className="absolute -right-10 -top-14 -z-10 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(0,242,254,0.35),transparent_65%)] blur-xl" />
+                        <div aria-hidden className="absolute -bottom-16 left-6 -z-10 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.4),transparent_65%)] blur-xl" />
                         <div className="flex items-center justify-between">
-                          <span className="rounded-full border border-white/20 bg-black/30 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                          <span className="rounded-full border border-cyan/30 bg-cyan/10 px-2.5 py-0.5 font-mono text-xs font-bold text-cyan">
                             ${(ticker || "PULSE").replace(/^\$/, "").toUpperCase()}
                           </span>
-                          <span className="text-[10px] font-bold tracking-widest text-white/60">PULSECAST AI</span>
+                          <span className="font-mono text-[10px] font-bold tracking-widest text-white/50">THREAD • 1/{posts.length}</span>
                         </div>
-                        <div className="mt-6 text-2xl font-extrabold leading-tight text-white sm:text-3xl">{name}</div>
-                        <div className="mt-1 text-sm text-white/70">
-                          {TONES.find((t) => t.id === tone)?.label} · Solana
+                        <div className="mt-5 flex items-end justify-between gap-4">
+                          <div className="min-w-0">
+                            <div className="truncate text-2xl font-extrabold leading-tight text-white sm:text-3xl">{name}</div>
+                            <div className="mt-1 text-sm text-white/60">
+                              {TONES.find((t) => t.id === tone)?.label} · Solana
+                            </div>
+                          </div>
+                          <LogoMark className="h-16 w-16 animate-orb sm:h-20 sm:w-20" rounded="rounded-full" sizes="80px" />
                         </div>
                       </div>
                     )}

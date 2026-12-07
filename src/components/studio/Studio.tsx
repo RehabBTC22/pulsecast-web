@@ -36,8 +36,8 @@ export function Studio() {
         sub="Runs entirely in your browser. No signup, no wallet needed to try it."
       />
 
-      <div className="glass relative rounded-3xl p-2 sm:p-3">
-        <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.06] bg-black/20 p-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="glass relative rounded-[32px] p-2 sm:p-3">
+        <div className="flex flex-col gap-3 rounded-[24px] border border-white/[0.05] border-t-white/[0.09] bg-ink/50 p-2 shadow-[inset_0_2px_12px_rgba(0,0,0,0.35)] sm:flex-row sm:items-center sm:justify-between">
           <div role="tablist" className="grid grid-cols-3 gap-1 sm:flex">
             {TABS.map(({ id, label, short, Icon }) => (
               <button
@@ -45,14 +45,14 @@ export function Studio() {
                 role="tab"
                 aria-selected={tab === id}
                 onClick={() => setTab(id)}
-                className={`relative flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:px-4 sm:text-sm ${
+                className={`relative flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:px-4 sm:text-sm ${
                   tab === id ? "text-white" : "text-white/50 hover:text-white/80"
                 }`}
               >
                 {tab === id && (
                   <motion.span
                     layoutId="tab-pill"
-                    className="absolute inset-0 rounded-xl border border-white/15 bg-gradient-to-r from-violet/40 to-cyan/25 shadow-[0_0_24px_-6px_rgba(124,58,237,0.8)]"
+                    className="chip-active absolute inset-0 rounded-xl border"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -68,7 +68,7 @@ export function Studio() {
                 <InfinityIcon className="h-3.5 w-3.5" /> {tier === "syndicate" ? "ALPHA SYNDICATE" : "PRO CREATOR"} · UNLIMITED
               </span>
             ) : (
-              <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-semibold text-white/70">
+              <span className="flex items-center gap-2 rounded-full border border-white/[0.06] border-t-white/[0.12] bg-ink/50 px-3 py-1.5 font-semibold text-white/70">
                 <Zap className="h-3.5 w-3.5 text-cyan" />
                 Free demo
                 <span className="font-mono text-white">
@@ -80,7 +80,7 @@ export function Studio() {
           </div>
         </div>
 
-        <div className="p-3 pt-6 sm:p-6">
+        <div className="p-2 pt-5 sm:p-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}

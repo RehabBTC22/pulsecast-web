@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Crown, Download, ImagePlus, Loader2, X } from "lucide-react";
+import { Crown, Download, ImagePlus, Loader2, Lock, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CARD_THEMES, computeGain, drawCard, type CardTheme } from "@/lib/card-renderer";
 import { downloadBlob } from "@/lib/clipboard";
@@ -33,6 +33,12 @@ export function CardTab() {
   const { tier } = useWallet();
   const syndicate = tier === "syndicate";
   const { fonts, monoRef } = useCanvasFonts();
+  const [brandMark, setBrandMark] = useState<HTMLImageElement | null>(null);
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setBrandMark(img);
+    img.src = "/token-image.png";
+  }, []);
 
   const [coin, setCoin] = useState("Pulsecast AI");
   const [ticker, setTicker] = useState("PULSE");
@@ -63,11 +69,12 @@ export function CardTab() {
     theme,
     watermark: !usage.premium,
     logo: syndicate ? logo : null,
+    brandMark,
   };
 
   useEffect(() => {
     if (previewRef.current) drawCard(previewRef.current, data, fonts);
-  }, [coin, ticker, entry, current, gainOverride, message, theme, logo, fonts, usage.premium, syndicate]);
+  }, [coin, ticker, entry, current, gainOverride, message, theme, logo, fonts, usage.premium, syndicate, brandMark]);
 
   const onLogo = (file?: File) => {
     if (!file) return;
@@ -151,8 +158,8 @@ export function CardTab() {
                   disabled={locked}
                   onClick={() => setTheme(t.id)}
                   title={locked ? `Hold ${siteConfig.gates.pro.toLocaleString("en-US")}+ ${siteConfig.ticker} to unlock` : undefined}
-                  className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-55 ${
-                    theme === t.id ? "border-cyan/60 bg-cyan/10" : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                  className={`flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-left text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-55 ${
+                    theme === t.id ? "chip-active" : "border-white/[0.06] bg-ink/40 hover:border-white/20"
                   }`}
                 >
                   <span
@@ -160,7 +167,12 @@ export function CardTab() {
                     style={{ background: `linear-gradient(135deg, ${t.swatch[0]}, ${t.swatch[1]})` }}
                   />
                   <span className="truncate">{t.label}</span>
-                  {locked && <ProBadge />}
+                  {locked && (
+                    <>
+                      <Lock className="ml-auto h-3.5 w-3.5 shrink-0 text-amber-200/80 sm:hidden" aria-label="Pro" />
+                      <span className="ml-auto hidden sm:inline-flex"><ProBadge /></span>
+                    </>
+                  )}
                 </button>
               );
             })}
@@ -197,8 +209,8 @@ export function CardTab() {
         <div className="text-xs font-semibold uppercase tracking-widest text-white/40">
           Live canvas preview · {usage.premium ? "3840×2160 export, no watermark" : "1920×1080 export, watermarked"}
         </div>
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-[0_30px_80px_-20px_rgba(124,58,237,0.45)]">
-          <canvas ref={previewRef} width={1600} height={900} className="block aspect-video h-auto w-full" />
+        <div className="glass overflow-hidden rounded-[28px] p-1.5 shadow-[0_30px_80px_-20px_rgba(0,242,254,0.25),0_30px_80px_-30px_rgba(124,58,237,0.5)]">
+          <canvas ref={previewRef} width={1600} height={900} className="block aspect-video h-auto w-full rounded-[22px]" />
         </div>
         {blocked && <LimitNotice />}
         <button onClick={exportPng} disabled={exporting} className={`${primaryBtn} w-full py-3.5`}>
