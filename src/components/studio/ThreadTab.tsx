@@ -136,7 +136,9 @@ export function ThreadTab() {
         {posts.length === 0 ? (
           <div className="glass grid min-h-[340px] place-items-center rounded-[28px] border-dashed p-8 text-center text-sm text-white/40">
             <div>
-              <LogoMark className="mx-auto mb-4 h-14 w-14 animate-orb" rounded="rounded-full" />
+              <div className="mb-4 flex justify-center">
+                <LogoMark className="h-14 w-14 animate-orb" rounded="rounded-full" />
+              </div>
               Hit <b className="text-white/70">Generate thread</b> — the sample notes are pre-filled.
             </div>
           </div>
