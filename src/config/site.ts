@@ -9,6 +9,16 @@
 const env = (value: string | undefined, fallback: string) =>
   value && value.trim().length > 0 ? value.trim() : fallback;
 
+/**
+ * ★ LAUNCH: replace LIVE_CA_HERE with the $PULSE mint address (Pump.fun CA).
+ * While it is not a valid Solana address the site shows "CA COMING SOON".
+ * A valid NEXT_PUBLIC_TOKEN_CA env var still takes precedence over this value.
+ */
+const LIVE_CA = "LIVE_CA_HERE";
+
+const pickCa = (...candidates: (string | undefined)[]) =>
+  candidates.map((c) => c?.trim() ?? "").find((c) => isValidSolanaAddress(c)) ?? "SOON";
+
 const num = (value: string | undefined, fallback: number) => {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? n : fallback;
@@ -26,7 +36,7 @@ export const siteConfig = {
     "Token-gated AI media & alpha micro-studio on Solana. Generate X threads, AI voiceovers and glassmorphic launch cards in seconds — free to try, unlocked by $PULSE.",
 
   /** SPL mint address. Empty or "SOON" ⇒ "LAUNCHING ON PUMP.FUN — CA COMING SOON" badge. */
-  contractAddress: env(process.env.NEXT_PUBLIC_TOKEN_CA, "SOON"),
+  contractAddress: pickCa(process.env.NEXT_PUBLIC_TOKEN_CA, LIVE_CA),
 
   /** Public treasury wallet used for buyback & burn. */
   treasuryAddress: env(process.env.NEXT_PUBLIC_TREASURY_ADDRESS, ""),
@@ -56,9 +66,10 @@ export const siteConfig = {
   },
 } as const;
 
-const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-
-export const isValidSolanaAddress = (value: string) => BASE58.test(value);
+function isValidSolanaAddress(value: string) {
+  return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value);
+}
+export { isValidSolanaAddress };
 
 /** True once a real mint address has been configured. */
 export const isCaLive = () => isValidSolanaAddress(siteConfig.contractAddress);
@@ -68,6 +79,12 @@ export const buyUrl = () =>
   isCaLive()
     ? `https://pump.fun/coin/${siteConfig.contractAddress}`
     : siteConfig.links.pumpfun;
+
+/** DexScreener token page if CA is live, otherwise the configured link. */
+export const dexUrl = () =>
+  isCaLive()
+    ? `https://dexscreener.com/solana/${siteConfig.contractAddress}`
+    : siteConfig.links.dexscreener;
 
 export const shortAddress = (a: string, n = 4) =>
   a.length > n * 2 + 3 ? `${a.slice(0, n)}…${a.slice(-n)}` : a;

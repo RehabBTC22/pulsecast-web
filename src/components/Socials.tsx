@@ -1,4 +1,4 @@
-import { siteConfig, buyUrl } from "@/config/site";
+import { siteConfig, buyUrl, dexUrl } from "@/config/site";
 import { DexIcon, PumpIcon, TelegramIcon, XIcon } from "./BrandIcons";
 
 export function Socials({ dex = false, className = "" }: { dex?: boolean; className?: string }) {
@@ -6,7 +6,7 @@ export function Socials({ dex = false, className = "" }: { dex?: boolean; classN
     { href: siteConfig.links.x, label: "X / Twitter", Icon: XIcon },
     { href: siteConfig.links.telegram, label: "Telegram", Icon: TelegramIcon },
     { href: buyUrl(), label: "Pump.fun", Icon: PumpIcon },
-    ...(dex ? [{ href: siteConfig.links.dexscreener, label: "DexScreener", Icon: DexIcon }] : []),
+    ...(dex ? [{ href: dexUrl(), label: "DexScreener", Icon: DexIcon }] : []),
   ];
   return (
     <div className={`flex items-center gap-1.5 ${className}`}>
