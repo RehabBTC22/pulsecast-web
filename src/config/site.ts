@@ -14,7 +14,7 @@ const env = (value: string | undefined, fallback: string) =>
  * While it is not a valid Solana address the site shows "CA COMING SOON".
  * A valid NEXT_PUBLIC_TOKEN_CA env var still takes precedence over this value.
  */
-const LIVE_CA = "LIVE_CA_HERE";
+const LIVE_CA = "CXwiKhWXdwobSN9mEigiMSVyBnGVq8gZ5BnL6Ve6G56q";
 
 const pickCa = (...candidates: (string | undefined)[]) =>
   candidates.map((c) => c?.trim() ?? "").find((c) => isValidSolanaAddress(c)) ?? "SOON";
